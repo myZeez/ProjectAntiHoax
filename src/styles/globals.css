@@ -1,0 +1,348 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+:root {
+  /* Core Design Tokens (PROJECT.md Section 4) */
+  --background: #f7f8f5;
+  --surface: #ffffff;
+  --foreground: #292d29;
+  --muted: #70766f;
+  --muted-strong: #585e57;
+
+  /* Brand & Accent */
+  --primary: #2e7d5b;
+  --primary-foreground: #ffffff;
+  --primary-hover: #256b4c;
+  --primary-soft: #e7f1eb;
+  --primary-line: #cfe4d8;
+
+  /* Borders & Surfaces */
+  --border: #e5e9e4;
+  --border-strong: #d3dbd1;
+  --input: #d8dfd6;
+  --ring: #2e7d5b;
+
+  /* Semantic Status Tokens */
+  --warning: #a97820;
+  --warning-soft: #fbf4e4;
+  --warning-border: #ead7ad;
+
+  --danger: #b54747;
+  --danger-soft: #fbecec;
+  --danger-border: #ecc8c8;
+
+  --info: #426b91;
+  --info-soft: #eaf1f7;
+  --info-border: #c5d7e8;
+
+  /* shadcn/ui Compatibility Mappings */
+  --card: var(--surface);
+  --card-foreground: var(--foreground);
+  --popover: var(--surface);
+  --popover-foreground: var(--foreground);
+  --secondary: #eef1ec;
+  --secondary-foreground: var(--foreground);
+  --muted-surface: #eff2ed;
+  --muted-foreground: var(--muted-strong);
+  --accent: var(--primary-soft);
+  --accent-foreground: var(--primary-hover);
+  --destructive: var(--danger);
+  --destructive-foreground: #ffffff;
+
+  /* Radius Scale */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.25rem;
+  --radius-pill: 9999px;
+
+  /* Spacing & Layout */
+  --container-max: 75rem; /* 1200px */
+  --container-narrow: 48rem; /* 768px */
+  --section-py-sm: 3rem;
+  --section-py-md: 4.5rem;
+  --section-py-lg: 6rem;
+
+  /* Editorial Shadows */
+  --shadow-soft:
+    0 1px 2px rgba(41, 45, 41, 0.04),
+    0 8px 24px -16px rgba(41, 45, 41, 0.14);
+  --shadow-card:
+    0 1px 2px rgba(41, 45, 41, 0.04),
+    0 14px 32px -20px rgba(41, 45, 41, 0.16);
+  --shadow-primary:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 10px 24px -12px rgba(46, 125, 91, 0.55);
+  --shadow-primary-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 14px 28px -12px rgba(37, 107, 76, 0.62);
+}
+
+@theme inline {
+  /* Colors */
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-surface: var(--muted-surface);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-line: var(--primary-line);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-border: var(--warning-border);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-border: var(--danger-border);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-info-border: var(--info-border);
+
+  /* Typography */
+  --font-serif: "Source Serif 4", ui-serif, Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Radius */
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+
+  /* Shadows */
+  --shadow-soft: var(--shadow-soft);
+  --shadow-card: var(--shadow-card);
+  --shadow-primary: var(--shadow-primary);
+  --shadow-primary-hover: var(--shadow-primary-hover);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    border-color: var(--border);
+  }
+
+  html {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    @media (prefers-reduced-motion: no-preference) {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--background);
+    color: var(--foreground);
+    line-height: 1.6;
+  }
+
+  /* Accessible focus ring using outline + outline-offset for keyboard & Forced Colors Mode */
+  :where(a[href], button, input, textarea, select, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  /* Editorial typographic defaults */
+  .font-editorial {
+    font-family: var(--font-serif);
+    font-optical-sizing: auto;
+  }
+}
+
+/* Skip link for keyboard navigation */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 50;
+  padding: 0.625rem 1rem;
+  border-radius: var(--radius-md);
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: var(--shadow-card);
+}
+
+.skip-link:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Subtle editorial mint highlight underline for key serif phrases */
+.editorial-highlight {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+}
+
+.editorial-highlight::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -0.06em;
+  right: -0.06em;
+  bottom: 0.08em;
+  height: 0.28em;
+  border-radius: 0.08em;
+  background-color: var(--primary-line);
+}
+
+/* Reduced-motion-safe skeleton pulse */
+@keyframes editorial-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.48;
+  }
+}
+
+.skeleton-pulse {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: editorial-pulse 1.8s ease-in-out infinite;
+  }
+}
+
+/* Accessible indeterminate <progress> spinner (reduced-motion & forced-colors safe) */
+@property --arc-start {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@property --arc-end {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 158deg;
+}
+
+@property --progress-dash-animation {
+  syntax: "*";
+  inherits: false;
+  initial-value: , progress-dash 2.6s ease-in-out infinite;
+}
+
+progress.loading-spinner:indeterminate::-webkit-progress-bar,
+progress.loading-spinner:indeterminate::-webkit-progress-value,
+progress.loading-spinner:indeterminate::-moz-progress-bar {
+  display: none;
+  background: none;
+}
+
+progress.loading-spinner:indeterminate {
+  --_from: calc(90deg + var(--arc-start, 0deg));
+  --_to: calc(90deg + var(--arc-end, 158deg));
+  --size: 36px;
+  --thickness: 3px;
+  --spinner-color: var(--primary);
+  --track-color: var(--primary-line);
+  --spinner-duration: 1.4s;
+  --_used-spinner-duration: var(--spinner-duration);
+
+  position: relative;
+  display: inline-block;
+  width: var(--size);
+  height: var(--size);
+  flex-shrink: 0;
+  border-radius: 50%;
+  appearance: none;
+  background: conic-gradient(
+      from var(--_from),
+      var(--spinner-color) calc(var(--_to) - var(--_from)),
+      transparent 0
+    )
+    var(--track-color);
+
+  @supports (background-clip: border-area) {
+    background-clip: border-area;
+    border: var(--thickness) solid transparent;
+    background-origin: border-box;
+  }
+
+  @supports not (background-clip: border-area) {
+    --clip-boundary: calc(100% - var(--thickness));
+    mask-image: radial-gradient(
+      farthest-side,
+      transparent var(--clip-boundary),
+      black var(--clip-boundary)
+    );
+    border: 0;
+  }
+
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+    --spinner-color: CanvasText;
+    --track-color: Canvas;
+  }
+
+  animation:
+    progress-spin var(--_used-spinner-duration) linear infinite
+    var(--progress-dash-animation, );
+}
+
+@keyframes progress-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@keyframes progress-dash {
+  from {
+    --arc-start: 0deg;
+    --arc-end: 18deg;
+  }
+  50% {
+    --arc-start: 100deg;
+    --arc-end: 345deg;
+  }
+  to {
+    --arc-start: 360deg;
+    --arc-end: 378deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  progress.loading-spinner:indeterminate {
+    --_used-spinner-duration: 6s;
+    --progress-dash-animation: ;
+    --arc-end: 158deg;
+  }
+}
