@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ShieldCheck } from "lucide-react";
+import zeproductionLogo from "../../../assets/zeproduction/LOGO Lengkap Hitam.png";
 import { Container } from "@/components/layout/PageContainer";
 
 const CURRENT_YEAR = new Date().getFullYear();
@@ -91,12 +92,33 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-2 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <p>&copy; {CURRENT_YEAR} CekBukti. Verifikasi informasi berbasis bukti.</p>
-          <p>
-            Gambar diproses sementara untuk pemeriksaan dan tidak disimpan
-            permanen di perangkat browser.
-          </p>
+        <div className="flex flex-col gap-4 border-t border-border pt-6 text-xs text-muted-foreground md:flex-row md:items-center md:justify-between">
+          <div className="space-y-1">
+            <p>
+              &copy; {CURRENT_YEAR} CekBukti. Verifikasi informasi berbasis
+              bukti.
+            </p>
+            <p>
+              Gambar diproses sementara untuk pemeriksaan dan tidak disimpan
+              permanen di perangkat browser.
+            </p>
+          </div>
+
+          <div className="flex items-center gap-3 self-start md:self-auto">
+            <span className="text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
+              Didukung oleh
+            </span>
+            <span className="inline-flex justify-center items-center rounded-lg size-30">
+              <img
+                src={zeproductionLogo}
+                alt="ZeProduction"
+                width={758}
+                height={166}
+                loading="lazy"
+                className="h-6 w-auto object-contain"
+              />
+            </span>
+          </div>
         </div>
       </Container>
     </footer>
